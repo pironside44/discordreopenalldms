@@ -71,8 +71,8 @@ function getrecipients(channeljsonpaths, mydiscordID)
     for (var i = 0; i < channeljsonpaths.length; i++){
         var data = fs.readFileSync(channeljsonpaths[i]);
         let channeljson = JSON.parse(data);
-        // when channeljson.type == 1 then its a DM, since we don't want groupchats, etc
-        if (channeljson.type == 1)
+        // when channeljson.type == 'DM' then its a DM, since we don't want groupchats, etc
+        if (channeljson.type == 'DM')
         {
             channeljson.recipients.forEach(function(value){
                 if (value != mydiscordID) // remove your own id from the recipients (since DM's include both recipients ID's)
